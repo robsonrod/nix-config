@@ -2,6 +2,7 @@
 
 with lib;
 with lib.types;
+
 let
   cfg = config.neovim;
 in
@@ -15,30 +16,25 @@ in
 
   config = mkIf cfg.enable {
     home.packages = with pkgs; [
+      # Editor
+      neovim
+
+      # Lua / Fennel
+      luajit
+      luaPackages.luarocks
+      luaPackages.fennel
+
+      # LSP
       lua-language-server
-      tree-sitter
-      stylua
+      fennel-ls
       nixd
       nil
       gopls
+
+      # Ferramentas
+      tree-sitter
+      stylua
     ];
 
-    programs = {
-      neovim = {
-        enable = true;
-        vimAlias = true;
-        vimdiffAlias = true;
-        extraPackages = with pkgs; [
-          pkgs.lua5_1
-          pkgs.luajit
-          pkgs.luarocks
-          pkgs.nil
-        ];
-      };
-    };
-
-    #home.file.".config/nvim".source = inputs.neovim-config;
-
   };
-
 }
