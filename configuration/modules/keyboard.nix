@@ -29,7 +29,7 @@ in
       xkb = {
         layout = "${cfg.kbdLayout}";
         variant = "${cfg.kbdVariant}";
-	options = "grp:win_space_toggle";
+        options = "grp:win_space_toggle";
       };
     };
 
@@ -45,11 +45,11 @@ in
     };
 
     services.udev.extraRules = ''
-	    KERNEL=="hidraw*", ATTRS{idVendor}=="fc32", ATTRS{idProduct}=="0287", GROUP="input", MODE="0660"
-  '';
+      	    KERNEL=="hidraw*", ATTRS{idVendor}=="fc32", ATTRS{idProduct}=="0287", GROUP="input", MODE="0660"
+    '';
 
     services.interception-tools = {
-      enable = false;
+      enable = true;
       plugins = [
         pkgs.interception-tools-plugins.caps2esc
       ];
